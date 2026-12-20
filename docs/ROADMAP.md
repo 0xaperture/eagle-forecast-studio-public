@@ -1,19 +1,16 @@
-# Development roadmap
+# Roadmap — proposed v1.1.7
 
-## Established capabilities
+Priorities in order are stability, data integrity, performance, usability and new capabilities.
 
-Historical survey ingestion, seasonal and recent-activity forecasting, model backtesting, empirical confidence calibration, exploratory environmental research, photography scoring, approximate trip planning and analysis exports.
-
-## Proposed next steps
-
-| Priority | Research or development objective |
+| Priority | Planned work |
 |---|---|
-| 1 | Prospective validation using timestamped issued forecasts and later observations |
-| 2 | Compare candidate photography weekends across the winter season |
-| 3 | Evaluate automatic horizon-specific model selection |
-| 4 | Publish portable, mobile-friendly photography reports |
-| 5 | Improve visibility of observation freshness and seasonal fallback |
-| 6 | Reevaluate environmental predictors with expanded historical coverage |
-| 7 | Evaluate structured independent sighting collection if justified |
+| High | Rename installed application to Eagle Forecast Studio consistently |
+| High | Persistent data directory, migration, pre-upgrade backups and configuration validation |
+| High | Preserve historical counts and USGS gauge mappings; keep source failures nonblocking |
+| Medium | USGS station capability discovery, negative caching and incremental backfill |
+| Medium | Classify data gaps and exclude inadequately supported predictors |
+| Medium | AI & Export: copy complete generated report with Markdown and references; retain report across navigation without another AI call |
+| Medium | File-lock handling, actionable diagnostics and end-to-end performance measurement |
+| Medium | Regression tests for existing functionality |
 
-These are research directions, not release commitments. New predictors should demonstrate useful chronological validation before operational adoption.
+These are planned items, not implemented features or promised release dates. Further intelligence capabilities are deferred until the foundation is reliable.

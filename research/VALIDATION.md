@@ -1,5 +1,6 @@
 # Historical validation results
 
+This is an earlier research snapshot retained for historical context, not a rerun against the current installation or recovered dataset.
 Evaluation snapshot: December 14, 2026. Figures are from the expanded historical ensemble and confidence evaluation exports. Each forecast horizon includes 1,437 observations across 138 eligible survey dates for hotspot evaluation.
 
 ## Top-three hotspot hit rate

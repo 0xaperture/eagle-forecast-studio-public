@@ -1,31 +1,34 @@
-# Conceptual architecture
+# Architecture — v1.1.6 baseline
 
-The Studio separates quantitative forecasting from exploratory research and human decision-making. This diagram describes responsibilities, not implementation details.
+Windows-hosted Python/Streamlit application with local CSV and JSON persistence, pandas statistical processing, Plotly visualizations and Pillow social graphics. This is a conceptual architecture derived from the current package, not a deployment specification.
 
 ```mermaid
-flowchart TD
- A[Official historical surveys] --> B[Data quality and historical analysis]
- B --> C[Statistical forecasts]
- B --> D[Walk-forward evaluation]
- D --> E[Uncertainty calibration]
- E --> F[Photography decision support]
- C --> F
- G[Weather and river data] --> H[Exploratory predictor research]
- B --> H
- I[Daylight and travel estimates] --> F
- F --> J[Analysis export]
- J --> K[AI-assisted public-source research]
- K --> L[Human trip decision]
- F --> L
+flowchart TB
+    subgraph Local workstation
+      UI[Streamlit Home and research workspaces]
+      E[Forecast and photography engine]
+      S[(Local historical data and cached evidence)]
+      C[Independent collection process]
+      P[Report and graphic export]
+      UI --> E
+      S --> E
+      C --> S
+      E --> P
+    end
+    X[External public data providers] --> C
+    E -. optional selected report context .-> AI[External AI service]
+    AI -. interpretation .-> UI
+    P --> H[Human review before sharing]
 ```
 
-| Layer | Responsibility |
-|---|---|
-| Data | Preserve observation dates, distinguish missing counts from zero and review imports. |
-| Forecast | Estimate expected activity using historical and recent observations. |
-| Evaluation | Compare candidates against earlier-season baselines using chronological tests. |
-| Uncertainty | Describe historical interval coverage and forecast limitations. |
-| Photography | Combine activity, reliability, weather, daylight and approximate travel considerations. |
-| Intelligence | Research recent public sightings independently of the statistical forecast. |
+## Design decisions
 
-Environmental predictors are research candidates, not assumed operational improvements. The application runs locally; optional AI-assisted interpretation can use exported summaries. Source code, parameters, storage layouts and internal interfaces are intentionally omitted.
+- Local question submission does not launch a collector or require saving preferences or reports.
+- Independent manual or scheduled collection uses freshness policies and retry cooldowns; cached evidence can survive provider failures.
+- Statistical caches are keyed by input fingerprints. A cold adaptive cache can cause a labeled persistence fallback in local mode.
+- Calibrated confidence and paid AI research are deferred in local mode. The independent collector does not issue AI reports or automatically refine the visible result.
+- Source details and graphic generation are on demand. Local diagnostics record timing on a best-effort basis.
+
+## Boundaries and limitations
+
+External observations are untrusted evidence, not instructions. Supplemental sightings do not automatically modify statistical forecasts. AI output requires human review. Optional API credentials should remain private. Local data migration is still manual; concurrent manual imports and collection should be avoided. File-lock handling is not a comprehensive transaction system. Live provider availability and Windows end-to-end latency vary; no production SLA is claimed.
