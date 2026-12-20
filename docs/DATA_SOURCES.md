@@ -1,12 +1,17 @@
 # Data sources and limitations
 
-| Source | Role |
+| Source | Use in Eagle Forecast Studio |
 |---|---|
-| [USACE Rock Island District eagle watching](https://www.mvr.usace.army.mil/mississippiriver/eagle-watching/) | Official winter survey counts and historical reports |
-| [NOAA NCEI](https://www.ncei.noaa.gov/) | Historical weather and upstream freezing research |
-| [USGS Water Data](https://waterdata.usgs.gov/) | River stage, discharge and water temperature research |
-| [NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/) | Exploratory climate indices |
-| [Open-Meteo](https://open-meteo.com/) | Weather and daylight planning |
-| [eBird](https://ebird.org/), [iNaturalist](https://www.inaturalist.org/), [Audubon](https://www.audubon.org/) | Supplemental public sighting research |
+| [USACE Rock Island District](https://www.mvr.usace.army.mil/mississippiriver/eagle-watching/) | Winter surveys and historical reports. A count records birds observed during a survey. |
+| [NOAA NCEI](https://www.ncei.noaa.gov/) | Daily station observations for temperature, sustained freezing and upstream weather studies. |
+| [USGS Water Data](https://waterdata.usgs.gov/) | Gauge measurements of discharge, stage and water temperature where available. |
+| [NOAA Climate Prediction Center](https://www.cpc.ncep.noaa.gov/) | Exploratory comparisons using ONI and RONI climate indices. |
+| [Open-Meteo](https://open-meteo.com/) | Near-term daylight weather for photography planning. |
 
-Source availability varies. Automated retrieval may be blocked, delayed or incomplete. Historical weather stations and river gauges are proxies; weather forecasts have limited horizons. Public sighting reports may be duplicated or imprecise. Absence of a report is not evidence of absence. No raw third-party datasets are redistributed here. Provider terms and attribution requirements apply.
+## Reading the evidence
+
+A missing survey differs from a reported zero. Historical PDF extraction expects a compatible two-page table layout. Scans and other layouts may need conversion to CSV. Compare the preview with the original before confirming an import.
+
+Station and gauge readings are local proxies. Air temperature alone cannot establish river ice cover. A missing provider response limits the available evidence. Check current field conditions independently.
+
+Public sightings can help with a final trip check. Keep them separate from official counts and watch for duplicate reports or older photographs. This repository does not redistribute the underlying survey files.

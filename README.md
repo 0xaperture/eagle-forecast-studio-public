@@ -1,72 +1,43 @@
 # Eagle Forecast Studio
 
-![0xaperture — Curiosity. Engineered.](assets/brand.png)
+![0xaperture · Curiosity. Engineered.](assets/brand.png)
 
-**A research-driven decision-support system for bald eagle photography along the Mississippi River.**
+**v2.0.2 · Experimental winter outlooks for Mississippi River bald eagle photography**
 
-![Status](https://img.shields.io/badge/status-experimental-91AA90) ![Baseline](https://img.shields.io/badge/baseline-v1.1.6-343D38) ![Platform](https://img.shields.io/badge/platform-Windows-343D38)
+I built Eagle Forecast Studio to answer a question I kept coming back to before a winter photography trip. Which weekend should I go, and where should I spend the daylight I have?
 
-## Why I built it
+The studio compares 12 Mississippi River locks and dams, from 11 through 22. A site with the most predicted eagles may still be a poor fit for a short trip. The photography view lets me weigh the outlook against light, wind and travel time.
 
-I wanted a better way to decide when and where to go for eagle photography. Rather than rely solely on seasonal expectations or scattered sighting reports, I built a tool that brings historical surveys, recent activity, environmental research and photography planning into one workflow.
+## Available in v2.0.2
 
-The goal is not to predict nature perfectly. It is to make better-informed decisions about where to spend my time in the field.
+- **Historical imports.** Preview multiple compatible USACE PDFs or CSVs, review conflicting counts and confirm updates. Missing reports cannot erase valid counts.
+- **Forecasts.** Compare seasonal patterns, recent observations, an adaptive ensemble and environmental scenarios. Inspect historical performance and empirical ranges where supported.
+- **Photography planning.** Save a departure point, choose a shooting profile, adjust priorities and estimate a loop through selected stops.
+- **Review and export.** Save issued forecasts for later comparison, download analysis summaries or request optional AI interpretation.
 
-## Implemented in v1.1.6
+The 0xaperture edition updates the branding. It preserves the v2.0.2 forecasting methods.
 
-- Ranks likely eagle activity across Mississippi River Locks and Dams 11–22.
-- Compares seasonal, persistence, momentum and adaptive ensemble forecasts.
-- Evaluates weather, river flow, upstream freezing and climate indicators as research predictors.
-- Supports historical backtesting, empirical uncertainty intervals and photography planning.
-- Separates official survey counts, supplemental sightings and forecast estimates.
-- Tracks data freshness and source failures, retaining available cached evidence.
-- Provides local-first answers, independent intelligence collection, optional AI interpretation and branded report exports.
+## Reading an outlook
 
-## Example output
+<img src="assets/forecast-example.png" alt="Archived Keokuk outlook showing estimated activity, weather and an example photography score" width="460">
 
-<img src="assets/forecast-example.png" alt="Example branded forecast export with approximate eagle counts" width="480">
+This archived graphic illustrates an earlier release. The numbers are estimates for the date shown. Check recent reports, access and weather before traveling.
 
-Archived export preview from an earlier build in the current release lineage; not a live forecast or verified sightings. The current application retains this graphic design.
-
-## How it works
-
-```mermaid
-flowchart LR
-    A[Public data sources] --> B[Independent collector]
-    B --> C[(Local data and cache)]
-    C --> D[Forecast and research engine]
-    D --> E[Photography decision support]
-    E --> F[Reports and social graphics]
-    D --> G[Optional AI interpretation]
-```
-
-The interactive Home workflow uses local evidence and does not wait for provider requests. Collection runs separately; the user recalculates after updates. Local answers are preliminary and defer calibrated confidence. AI interpretation is optional and does not change the statistical forecast.
-
-## Research highlights
-
-An earlier expanded historical evaluation found a one-week top-three hotspot overlap of **59.18%** for persistence versus **48.07%** for the seasonal baseline. These are retrospective research results, not a guarantee of future accuracy or a new v1.1.6 benchmark. See [validation](research/VALIDATION.md) for definitions and limitations.
+An [earlier historical evaluation](research/VALIDATION.md) found that using the last reported count matched **1.78 of the observed top three destinations** on average at one week. The seasonal approach matched about **1.44**. These figures describe ranking overlap in a prior dataset. They do not measure count accuracy or establish v2.0.2 performance.
 
 ## Explore the project
 
-| Document | Contents |
+| Question | Guide |
 |---|---|
-| [Architecture](architecture/OVERVIEW.md) | Local-first design, collection and trust boundaries |
-| [Workflow](docs/WORKFLOW.md) | From a question to a photography decision |
-| [Data sources](docs/DATA_SOURCES.md) | Providers and evidence limitations |
-| [Methodology](research/METHODOLOGY.md) | Research design and evaluation metrics |
-| [Validation](research/VALIDATION.md) | Earlier historical evaluation snapshot |
-| [Sample reports](sample-reports/README.md) | Five synthetic reports covering forecasts, validation, sightings and trip planning |
-| [Example report](sample-reports/EXAMPLE.md) | Synthetic decision brief |
-| [Release history](docs/RELEASES.md) | Current release lineage |
-| [Roadmap](docs/ROADMAP.md) | Planned stability and usability improvements |
+| How do I plan a trip? | [Photography workflow](docs/WORKFLOW.md) |
+| How do counts become forecasts? | [Architecture](architecture/OVERVIEW.md) · [Data sources](docs/DATA_SOURCES.md) |
+| How are models compared? | [Methodology](research/METHODOLOGY.md) · [Historical results](research/VALIDATION.md) |
+| What might a report look like? | [Synthetic brief](sample-reports/EXAMPLE.md) · [Report collection](sample-reports/README.md) |
+| What changed and what is planned? | [Release history](docs/RELEASES.md) · [Roadmap](docs/ROADMAP.md) |
 
-## Project status
+## About this showcase
 
-The current working baseline is v1.1.6 of the Eagle Intelligence Studio release lineage. Eagle Forecast Studio is the public-facing project name; the installed application rename is planned for v1.1.7. The original Eagle Forecast Studio v2.x and the newer intelligence lineage use separate version numbering.
-
-This is a personal research project, not a commercial forecasting service. This public repository contains documentation and selected outputs only; the application remains private. No software download or open-source license is provided. See [copyright](COPYRIGHT.md).
-
-Forecasts are experimental. Verify recent sightings, weather and public access before traveling. No affiliation with data providers is implied.
+This public repository contains documentation and selected illustrations. The application, local settings and datasets remain private. See [copyright and access](COPYRIGHT.md). The project is independent of the data providers.
 
 I use AI to assist with development and analysis. I remain responsible for interpreting results and deciding what to publish.
 

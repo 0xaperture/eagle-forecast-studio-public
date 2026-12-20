@@ -1,4 +1,6 @@
-# Historical validation results
+# Archived validation results
+
+**Scope.** This earlier study covered 12 winters between 2012/13 and 2025/26, excluding 2018/19 and 2020/21. These figures predate the v2.0.2 showcase update.
 
 This is an earlier research snapshot retained for historical context, not a rerun against the current installation or recovered dataset.
 Evaluation snapshot: December 14, 2026. Figures are from the expanded historical ensemble and confidence evaluation exports. Each forecast horizon includes 1,437 observations across 138 eligible survey dates for hotspot evaluation.

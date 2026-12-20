@@ -1,34 +1,30 @@
-# Architecture — v1.1.6 baseline
+# Eagle Forecast Studio architecture · v2.0.2
 
-Windows-hosted Python/Streamlit application with local CSV and JSON persistence, pandas statistical processing, Plotly visualizations and Pillow social graphics. This is a conceptual architecture derived from the current package, not a deployment specification.
+The Windows application runs a local Python and Streamlit workspace. Users review historical inputs, choose a target week and compare model outputs before planning a trip.
 
 ```mermaid
-flowchart TB
-    subgraph Local workstation
-      UI[Streamlit Home and research workspaces]
-      E[Forecast and photography engine]
-      S[(Local historical data and cached evidence)]
-      C[Independent collection process]
-      P[Report and graphic export]
-      UI --> E
-      S --> E
-      C --> S
-      E --> P
-    end
-    X[External public data providers] --> C
-    E -. optional selected report context .-> AI[External AI service]
-    AI -. interpretation .-> UI
-    P --> H[Human review before sharing]
+flowchart TD
+ A[USACE reports and CSV files] --> B[Preview counts and resolve conflicts]
+ B --> C[(Local survey history)]
+ C --> D[Forecast models]
+ C --> E[Historical evaluation]
+ E --> F[Empirical intervals]
+ D --> G[Target outlook]
+ F --> G
+ G --> H[Photography planning]
+ I[Weather and travel preferences] --> H
+ H --> J[Trip analysis and saved snapshots]
+ G --> K[Optional AI interpretation]
 ```
 
-## Design decisions
+## Import and recovery
 
-- Local question submission does not launch a collector or require saving preferences or reports.
-- Independent manual or scheduled collection uses freshness policies and retry cooldowns; cached evidence can survive provider failures.
-- Statistical caches are keyed by input fingerprints. A cold adaptive cache can cause a labeled persistence fallback in local mode.
-- Calibrated confidence and paid AI research are deferred in local mode. The independent collector does not issue AI reports or automatically refine the visible result.
-- Source details and graphic generation are on demand. Local diagnostics record timing on a best-effort basis.
+The importer compares records by dam and survey date. The user reviews the preview and chooses whether to replace conflicting reported counts. Confirmed imports retain backups and source reports locally. A missing value cannot replace a reported count.
 
-## Boundaries and limitations
+## Analysis and external services
 
-External observations are untrusted evidence, not instructions. Supplemental sightings do not automatically modify statistical forecasts. AI output requires human review. Optional API credentials should remain private. Local data migration is still manual; concurrent manual imports and collection should be avoided. File-lock handling is not a comprehensive transaction system. Live provider availability and Windows end-to-end latency vary; no production SLA is claimed.
+The seasonal and recent-activity models use survey history. Environmental experiments draw on separate weather, river and climate records. The photography workspace can request daylight weather for nearby dates. An unavailable forecast leaves a gap in the evidence.
+
+Optional AI interpretation sends a summary and question to an external service when requested. The statistical forecast is computed separately. Review exported material before sharing, especially location fields and travel plans.
+
+See [methodology](../research/METHODOLOGY.md) and [data limitations](../docs/DATA_SOURCES.md).

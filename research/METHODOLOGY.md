@@ -1,24 +1,25 @@
 # Research methodology
 
-## Research question
+## Which sites are likely to be active?
 
-Can historical bald eagle surveys and recent activity help identify promising photography destinations more effectively than seasonal expectations alone?
+The seasonal baseline takes the median of earlier winters near the target winter week. The previous-week benchmark uses the most recent eligible count within 21 days. Momentum combines recent levels and a bounded trend with the seasonal baseline. Stale observations lose their influence.
 
-## Study design
+The adaptive ensemble compares seasonal, persistence and momentum combinations using past outcomes available by the issue date. It retains persistence unless a candidate clears the training improvement threshold. Temperature, freezing and river scenarios are separate comparisons. Climate and migration studies remain exploratory.
 
-The dataset spans 12 available winter seasons between 2012/13 and 2025/26, excluding 2018/19 and 2020/21. Coverage varies by location and survey date. The study covers Locks and Dams 11–22; not every location appears in every season.
+## How is performance measured?
 
-Candidate approaches include historical seasonal baselines, recent-activity persistence, momentum and adaptive combinations. Weather, river conditions, upstream freezing, snow and climate indices are evaluated as exploratory predictors. A candidate is not promoted simply because it fits historical data.
+Walk-forward evaluation predicts later surveys using earlier evidence. Comparisons use common eligible observations at each horizon. Missing counts stay missing.
 
-Chronological walk-forward evaluation uses earlier available observations to predict later surveys. Missing reports are not treated as zero. Model comparisons use common eligible observations within each horizon.
+- **Top-three overlap** measures how many of the observed top three sites appeared in the predicted top three, divided by three and averaged across eligible dates.
+- **Mean absolute error** averages the absolute difference between predicted and reported counts.
+- **Interval coverage** measures how often an observed count falls within its estimated range. Read it alongside interval width.
 
-## Evaluation measures
+For supported models and targets 1–28 days ahead, the studio can estimate empirical intervals from earlier errors at comparable horizons. Sparse local history can require pooling. Historical percentiles summarize seasonal variation and have a different meaning from calibrated intervals.
 
-- Top-three hit rate: average overlap between predicted and observed top-three destinations, divided by three, on eligible survey dates.
-- Mean absolute error (MAE): average absolute difference between expected and observed eagle counts.
-- Interval coverage: fraction of eligible actual counts within estimated prediction intervals.
-- Interval width: the breadth of the uncertainty range; wider is not automatically better.
+## How is a photography score different?
 
-## Research limitations
+The score combines activity, reliability, lighting, weather, wind and travel. Activity credit stops increasing at the selected target. The score uses available factors only and requires at least 80% of the selected weight. That threshold measures evidence availability. It says nothing about the probability of getting a photograph.
 
-Survey counts are snapshots, not complete population censuses. Missing observations, survey effort, variable migration and small numbers of winters constrain inference. Retrospective selection can overfit; prospective evaluation of issued forecasts is needed. Environmental associations do not establish causality. The photography index is a decision heuristic, not a validated probability of photographic success.
+## Limits
+
+Survey counts are snapshots. Some historical experiments use observed weather that would have been uncertain when a trip was planned. Selection on past winters can overstate future gains. The [archived evaluation](VALIDATION.md) used a different historical dataset. A fresh comparison requires rerunning the models on the same records.
